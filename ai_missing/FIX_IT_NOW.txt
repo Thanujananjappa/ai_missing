@@ -1,0 +1,136 @@
+# 🔥 RIGHT NOW - 3 Steps to Fix It
+
+## 🎯 Your Problem
+You see faces detected but **NO person information** appears when match found.
+
+## ✅ Your Solution (5 minutes)
+
+---
+
+## **STEP 1: Generate Embeddings (2 minutes)**
+
+Open a **new terminal** and run:
+
+```bash
+cd c:\Users\thanu\Downloads\ai_missing-20260423T054131Z-3-001\ai_missing
+node generate-embeddings.js
+```
+
+**Expected output:**
+```
+🔗 Connecting to MongoDB...
+✅ Connected to MongoDB
+
+🤖 Checking AI Service...
+✅ AI Service is running
+
+📂 Loading missing persons...
+   Found: X persons
+
+[1/X] Generating embedding for: John Doe...
+✅ [1/X] John Doe - Embedding generated (512-dim)
+
+✅ [2/X] Jane Smith - Embedding generated (512-dim)
+
+============================================================
+📊 SUMMARY
+============================================================
+Total:     X
+Generated: X ✅     ← SHOULD BE > 0
+Failed:    0 ❌
+Skipped:   0 ⏭️ 
+============================================================
+
+🎉 Success!
+```
+
+**If you see "Generated: 0"** → Missing persons don't have photos. Go add photos to them first.
+
+---
+
+## **STEP 2: Create a Search Case (1 minute)**
+
+1. Go to: http://localhost:5173/
+2. Click "Cases" → "New Case"
+3. Select a missing person
+4. Click "Search"
+5. Verify status shows "searching"
+
+---
+
+## **STEP 3: Test It (2 minutes)**
+
+1. Go to: http://localhost:5173/
+2. Find "Phone Camera Scanner"
+3. Click "Start Camera"
+4. **SHOW YOUR FACE TO THE CAMERA**
+5. Click "Scan Now" (or wait 3 seconds)
+
+### **YOU SHOULD SEE A GREEN BOX:**
+
+```
+✅ 1 Match Found!
+
+[Photo] John Doe
+        CASE-2026-001
+        Age: 15 | Male
+
+Face: 82.5% | Clothing: 71.3% | Final: 79.1%
+
+🟪 HYBRID MATCH
+```
+
+---
+
+## ❓ What if the green box doesn't appear?
+
+**Check this:**
+```
+http://localhost:5001/api/persons/debug/embeddings-status
+```
+
+Look for:
+```json
+"readyToMatch": 3,    ← Should be > 0
+```
+
+If it's 0, embeddings didn't generate. Check:
+1. Are persons added with photos?
+2. Are photo URLs working?
+3. Is AI Service running (`python app.py` in ai-service)?
+
+---
+
+## 🎊 When It Works
+
+You'll see this in the Phone Camera Scanner:
+
+```
+📸 Captured frame: 1280x720
+✅ 1 face(s) detected!
+🎯 1 match(es) found!
+   → John Doe: 79.1% (hybrid)
+✅ Created 1 alert(s)
+```
+
+**And the GREEN BOX with all person information!** 🎯
+
+---
+
+## 📞 Need Help?
+
+**Backend console should show:**
+```
+✓ Comparing with "John Doe": 82.5% (threshold: 75%)
+🎯 MATCH FOUND: John Doe - 79.1% (hybrid)
+```
+
+**If you see errors, reply with the exact error message.**
+
+---
+
+## 🚀 THAT'S IT!
+
+Run the 3 steps above and you'll have working face matching with person information displayed! ✅
+
+Let me know if you hit any issues!
